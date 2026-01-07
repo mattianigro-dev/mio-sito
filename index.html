@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione delle Emergenze</title>
+    <style>
+        /* Stili di base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        ul li {
+            margin: 10px 0;
+        }
+
+        #evacuation-form label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+
+        #evacuation-form input, #evacuation-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        #saved-plan {
+            margin-top: 20px;
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Gestione delle Emergenze</h1>
+        <p>Una risorsa utile per prepararti a situazioni di emergenza.</p>
+    </header>
+
+    <section id="emergency-numbers">
+        <h2>Numeri di Emergenza</h2>
+        <ul>
+            <li><strong>Polizia:</strong> <span id="police-number">112</span></li>
+            <li><strong>Pronto Soccorso:</strong> <span id="ambulance-number">118</span></li>
+            <li><strong>Vigili del Fuoco:</strong> <span id="firefighters-number">115</span></li>
+            <li><strong>Guardia Costiera:</strong> <span id="coast-guard-number">1530</span></li>
+        </ul>
+    </section>
+
+    <section id="evacuation-plan">
+        <h2>Piano di Evacuazione</h2>
+        <p>Inserisci il tuo piano di evacuazione personale:</p>
+        <form id="evacuation-form">
+            <label for="evacuation-route">Percorso di evacuazione:</label>
+            <input type="text" id="evacuation-route" placeholder="Es. Porta d'emergenza principale">
+            <label for="emergency-kit">Kit di emergenza (cosa includere):</label>
+            <textarea id="emergency-kit" placeholder="Es. Acqua, cibo, torcia, prima assistenza..."></textarea>
+            <button type="submit">Salva Piano</button>
+        </form>
+        <div id="saved-plan"></div>
+    </section>
+
+    <section id="emergency-tips">
+        <h2>Suggerimenti per la Preparazione</h2>
+        <ul>
+            <li><strong>Terremoto:</strong> Allontanati da finestre e oggetti che potrebbero cadere. Proteggi la testa e il collo.</li>
+            <li><strong>Incendio:</strong> Usa le scale, non l'ascensore. Esci immediatamente e chiama i vigili del fuoco.</li>
+            <li><strong>Emergenza sanitaria:</strong> Mantieni la calma, se necessario, chiama il pronto soccorso. Prepara una lista dei farmaci necessari.</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>Realizzato per la sicurezza di tutti.</p>
+    </footer>
+
+    <script>
+        // Funzione per gestire la memorizzazione del piano di evacuazione
+        document.getElementById('evacuation-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const evacuationRoute = document.getElementById('evacuation-route').value;
+            const emergencyKit = document.getElementById('emergency-kit').value;
+
+            // Mostra il piano salvato nella pagina
+            const savedPlan = document.getElementById('saved-plan');
+            savedPlan.innerHTML = `
+                <h3>Piano di Evacuazione Salvato:</h3>
+                <p><strong>Percorso di evacuazione:</strong> ${evacuationRoute}</p>
+                <p><strong>Kit di emergenza:</strong> ${emergencyKit}</p>
+            `;
+
+            // Pulisce i campi del modulo
+            document.getElementById('evacuation-route').value = '';
+            document.getElementById('emergency-kit').value = '';
+        });
+    </script>
+</body>
+</html>
